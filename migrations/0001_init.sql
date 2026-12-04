@@ -1,0 +1,8 @@
+-- Mesma estrutura lógica do banco original (api/_lib.js)
+CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,email TEXT UNIQUE NOT NULL,nome TEXT,role TEXT NOT NULL DEFAULT 'professor' CHECK(role IN('admin','coordenador','professor')),ativo INTEGER NOT NULL DEFAULT 1,hash TEXT NOT NULL,criado TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS students(id TEXT PRIMARY KEY,nome TEXT NOT NULL,tel TEXT DEFAULT '',nasc TEXT,turma TEXT NOT NULL DEFAULT '',resp TEXT DEFAULT '',obs TEXT DEFAULT '',criado TEXT,arquivado INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS attendance(id TEXT PRIMARY KEY,sid TEXT NOT NULL REFERENCES students(id) ON DELETE RESTRICT,date TEXT NOT NULL,status TEXT NOT NULL CHECK(status IN('P','A','J')),por TEXT,UNIQUE(sid,date));
+CREATE TABLE IF NOT EXISTS settings(id TEXT PRIMARY KEY,data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS audit_logs(id TEXT PRIMARY KEY,data TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS ix_att_date ON attendance(date);
+CREATE INDEX IF NOT EXISTS ix_students_turma ON students(turma);

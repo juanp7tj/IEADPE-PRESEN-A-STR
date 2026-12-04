@@ -1,32 +1,3 @@
-{
-  "name": "ebd-santa-rita",
-  "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "engines": { "node": ">=20" },
-  "scripts": {
-    "dev": "wrangler dev",
-    "dev:igreja1": "wrangler dev -c wrangler.igreja1.jsonc",
-    "dev:igreja2": "wrangler dev -c wrangler.igreja2.jsonc",
-    "deploy": "wrangler deploy",
-    "deploy:igreja1": "wrangler deploy -c wrangler.igreja1.jsonc",
-    "deploy:igreja2": "wrangler deploy -c wrangler.igreja2.jsonc",
-    "migrate:local": "wrangler d1 migrations apply ebd-str --local",
-    "migrate:remote": "wrangler d1 migrations apply ebd-str --remote",
-    "migrate:local:igreja1": "wrangler d1 migrations apply ebd-str --local -c wrangler.igreja1.jsonc",
-    "migrate:remote:igreja1": "wrangler d1 migrations apply ebd-str --remote -c wrangler.igreja1.jsonc",
-    "migrate:local:igreja2": "wrangler d1 migrations apply ebd-str --local -c wrangler.igreja2.jsonc",
-    "migrate:remote:igreja2": "wrangler d1 migrations apply ebd-str --remote -c wrangler.igreja2.jsonc",
-    "cf:secret:put": "wrangler secret put",
-    "cf:secret:list": "wrangler secret list"
-  },
-  "dependencies": {
-    "hono": "^4.6.0",
-    "bcryptjs": "^2.4.3",
-    "jose": "^5.9.6"
-  },
-  "devDependencies": {
-    "@cloudflare/workers-types": "^4.20240900.0",
-    "wrangler": "^3.78.0"
-  }
-}
+{"name":"ebd-worker","version":"2.0.0","private":true,"type":"module",
+"scripts":{"dev":"wrangler dev","dev:2":"wrangler dev --env igreja2","migrate:local":"wrangler d1 migrations apply DB --local","migrate:1":"wrangler d1 migrations apply DB --remote","migrate:2":"wrangler d1 migrations apply DB --remote --env igreja2","deploy:1":"wrangler deploy","deploy:2":"wrangler deploy --env igreja2","deploy:all":"npm run migrate:1 && npm run deploy:1 && npm run migrate:2 && npm run deploy:2","smoke":"bash scripts/smoke.sh"},
+"dependencies":{"bcryptjs":"^2.4.3","jose":"^5.9.6"},"devDependencies":{"wrangler":"^4.0.0"}}

@@ -1,6 +1,3 @@
-# Copie para .dev.vars e preencha (não commitar)
-# Para desenvolvimento local: wrangler dev
-
 JWT_SECRET=troque-por-um-texto-aleatorio-com-32-caracteres-ou-mais
-ADMIN_EMAIL=admin@igreja.local
-ADMIN_PASSWORD=senha-forte-com-8-ou-mais-caracteres
+ADMIN_EMAIL=voce@email.com
+ADMIN_PASSWORD=senha-forte-8-ou-mais

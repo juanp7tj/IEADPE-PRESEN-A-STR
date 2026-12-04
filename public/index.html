@@ -40,7 +40,7 @@ label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
 .toast.err{background:var(--bad)}
 .modal{position:fixed;inset:0;background:rgba(5,20,45,.55);display:grid;place-items:end center;z-index:40}.modal>div{background:var(--card);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px}
 @media(min-width:800px){.modal{place-items:center}.modal>div{border-radius:22px}}
-#sp{position:fixed;inset:0;z-index:100;background:#082B59;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;transition:opacity .5s}#sp.off{opacity:0;pointer-events:none}
+#sp{position:fixed;inset:0;z-index:100;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;transition:opacity .5s}#sp.off{opacity:0;pointer-events:none}
 #sp svg{animation:fl 2.4s ease-in-out infinite}#sp h1{font-size:44px;line-height:1;margin:10px 0 0;font-weight:800}#sp h1 span{display:block;font-size:34px}#sp p{margin:6px 0 0;font-style:italic;color:#cfe0f7}
 #sp .ld{width:170px;height:5px;border-radius:9px;background:#ffffff26;overflow:hidden;margin-top:26px}#sp .ld i{display:block;height:100%;width:40%;background:#D7A83E;border-radius:9px;animation:ld 1.2s ease-in-out infinite}
 @keyframes fl{50%{transform:translateY(-8px)}}@keyframes ld{0%{margin-left:-40%}100%{margin-left:100%}}
@@ -84,7 +84,7 @@ const pctBy=(recs)=>{const P=recs.filter(a=>a.status==='P').length,A=recs.filter
 const classOf=sid=>(S.students.find(s=>s.id===sid)||{}).turma;
 const turmas=()=>[...new Set([...S.settings.classes,...S.students.map(s=>s.turma).filter(Boolean)])];
 
-function nav(){if(S.loaded>=3)hideSplash();$('#nav').innerHTML=`<div class="brand">${book}<div>EBD<br>Santa Rita<small>Aprendendo a Palavra</small></div></div>`+Object.keys(IC).map(k=>`<button class="${S.view===k?'on':''}" data-go="${k}"><span>${IC[k]}</span>${k==='Acompanhamento'?(innerWidth<800?'Ausentes':k):k}</button>`).join('')}
+function nav(){if(S.loaded>=3)hideSplash();$('#nav').innerHTML=`<div class="brand">${book}<div>EBD<br>${window.EBD_SUB||'Santa Rita'}<small>Aprendendo a Palavra</small></div></div>`+Object.keys(IC).map(k=>`<button class="${S.view===k?'on':''}" data-go="${k}"><span>${IC[k]}</span>${k==='Acompanhamento'?(innerWidth<800?'Ausentes':k):k}</button>`).join('')}
 function render(){nav();const v={Início:home,Alunos:alunos,Frequência:freq,Relatórios:rel,Acompanhamento:acomp,Ajustes:ajustes}[S.view];$('#main').innerHTML=S.loaded<3?'<div class="empty">Carregando dados…</div>':v();window.scrollTo(0,0)}
 function softRender(){const y=scrollY;nav();const v={Início:home,Alunos:alunos,Frequência:freq,Relatórios:rel,Acompanhamento:acomp,Ajustes:ajustes}[S.view];if(S.loaded>=3)$('#main').innerHTML=v();scrollTo(0,y)}
 

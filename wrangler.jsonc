@@ -1,21 +1,23 @@
 {
-  "$schema": "https://schema.wrangler.dev/wrangler.jsonc",
-  "name": "ebd-santa-rita",
-  "main": "src/index.ts",
-  "compatibility_date": "2024-12-04",
-  "compatibility_flags": ["nodejs_compat"],
-  "assets": {
-    "directory": "./public",
-    "binding": "ASSETS"
-  },
+  // IGREJA 1 (padrão). Use o mesmo "name" do Worker que você já criou no Cloudflare.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ebd-str",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "vars": { "NOME_IGREJA": "IEAD PE - STR", "SUBTITULO": "Santa Rita" },
   "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "ebd-str",
-      "database_id": "704dd453-733d-4983-b1e2-c765c568fe75"
-    }
+    { "binding": "DB", "database_name": "ebd-str", "database_id": "704dd453-733d-4983-b1e2-c765c568fe75", "migrations_dir": "migrations" }
   ],
-  "vars": {
-    "ENVIRONMENT": "production"
+  "env": {
+    // IGREJA 2: Worker, banco e identidade próprios. Troque os valores marcados.
+    "igreja2": {
+      "name": "ebd-igreja2",
+      "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+      "vars": { "NOME_IGREJA": "NOME DA IGREJA 2", "SUBTITULO": "Nome curto", "COR_ESCURA": "#082B59", "COR_PRINCIPAL": "#0755A6" },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "ebd-igreja2", "database_id": "2babeb96-c929-4692-9431-41b620d57e30", "migrations_dir": "migrations" }
+      ]
+    }
   }
 }
