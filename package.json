@@ -1,1 +1,32 @@
-{"name":"ebd-santa-rita","version":"1.0.0","private":true,"type":"module","engines":{"node":">=18"},"dependencies":{"@libsql/client":"^0.14.0","bcryptjs":"^2.4.3","jose":"^5.9.6"}}
+{
+  "name": "ebd-santa-rita",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:igreja1": "wrangler dev -c wrangler.igreja1.jsonc",
+    "dev:igreja2": "wrangler dev -c wrangler.igreja2.jsonc",
+    "deploy": "wrangler deploy",
+    "deploy:igreja1": "wrangler deploy -c wrangler.igreja1.jsonc",
+    "deploy:igreja2": "wrangler deploy -c wrangler.igreja2.jsonc",
+    "migrate:local": "wrangler d1 migrations apply ebd-str --local",
+    "migrate:remote": "wrangler d1 migrations apply ebd-str --remote",
+    "migrate:local:igreja1": "wrangler d1 migrations apply ebd-str --local -c wrangler.igreja1.jsonc",
+    "migrate:remote:igreja1": "wrangler d1 migrations apply ebd-str --remote -c wrangler.igreja1.jsonc",
+    "migrate:local:igreja2": "wrangler d1 migrations apply ebd-str --local -c wrangler.igreja2.jsonc",
+    "migrate:remote:igreja2": "wrangler d1 migrations apply ebd-str --remote -c wrangler.igreja2.jsonc",
+    "cf:secret:put": "wrangler secret put",
+    "cf:secret:list": "wrangler secret list"
+  },
+  "dependencies": {
+    "hono": "^4.6.0",
+    "bcryptjs": "^2.4.3",
+    "jose": "^5.9.6"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240900.0",
+    "wrangler": "^3.78.0"
+  }
+}

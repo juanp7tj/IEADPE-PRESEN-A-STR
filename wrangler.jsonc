@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.wrangler.dev/wrangler.jsonc",
+  "name": "ebd-santa-rita",
+  "main": "src/index.ts",
+  "compatibility_date": "2024-12-04",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ebd-str",
+      "database_id": "704dd453-733d-4983-b1e2-c765c568fe75"
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "production"
+  }
+}
