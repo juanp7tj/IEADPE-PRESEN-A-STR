@@ -12,7 +12,7 @@
     {
       "binding": "DB",
       "database_name": "ebd-str-igreja2",
-      "database_id": "<DATABASE_ID_IGREJA2>"
+      "database_id": "2babeb96-c929-4692-9431-41b620d57e30"
     }
   ],
   "vars": {
