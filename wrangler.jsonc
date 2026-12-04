@@ -1,7 +1,7 @@
 {
   // IGREJA 1 (padrão). Use o mesmo "name" do Worker que você já criou no Cloudflare.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "ebd-str",
+  "name": "str",
   "main": "src/worker.js",
   "compatibility_date": "2025-09-01",
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
