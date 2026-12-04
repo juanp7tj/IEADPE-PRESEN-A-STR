@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EBD Santa Rita</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#082B59;--blue:#0755A6;--blue2:#176DB8;--bg:#EEF4FC;--card:#fff;--txt:#0d2240;--mut:#5b6b85;--gold:#D7A83E;--ok:#22A56A;--bad:#E34B4B;--warn:#E9B949;--line:#dbe6f5;--sh:0 4px 16px rgba(8,43,89,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07162d;--card:#0e2547;--txt:#eaf1fc;--mut:#9fb3d1;--line:#1d3a66;--sh:0 4px 16px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#07162d;--card:#0e2547;--txt:#eaf1fc;--mut:#9fb3d1;--line:#1d3a66}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;background-color:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{display:flex;min-height:100vh}
+nav{background:var(--navy);color:#fff;width:230px;padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;line-height:1.1;margin-bottom:18px}.brand small{display:block;font-weight:500;color:var(--gold);font-size:12px}
+nav button{background:none;border:0;color:#cfe0f7;text-align:left;padding:12px 14px;border-radius:12px;cursor:pointer;font-weight:600;display:flex;gap:10px;align-items:center}
+nav button.on{background:var(--blue);color:#fff}
+main{flex:1;padding:24px;max-width:1100px;margin:0 auto;width:100%;padding-bottom:40px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:0 0 12px}.sub{color:var(--mut);margin:0 0 18px}
+.grid{display:grid;gap:14px}.g5{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--sh);border:1px solid var(--line);min-width:0}
+.kpi b{display:block;font-size:28px;font-weight:800}.kpi span{color:var(--mut);font-size:13px}
+.hero{background:var(--navy);color:#fff;border:0}.hero span{color:#cfe0f7}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;min-height:44px}
+.btn.gold{background:var(--gold);color:#2a1d00}.btn.ghost{background:transparent;color:var(--blue2);border:1.5px solid var(--line)}.btn.wa{background:var(--ok)}.btn.sm{padding:8px 12px;min-height:36px;font-size:13px}.btn.bad{background:var(--bad)}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);min-height:44px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.item{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}.item:last-child{border:0}
+.av{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--bg);color:var(--blue2);white-space:nowrap}
+.tag.ok{background:#22A56A22;color:var(--ok)}.tag.warn{background:#E9B94933;color:#b98708}.tag.bad{background:#E34B4B22;color:var(--bad)}
+.grow{flex:1;min-width:0}.grow b,.grow small{display:block;overflow:hidden;text-overflow:ellipsis}small{color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px;text-align:center;cursor:pointer;min-width:64px}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}.chip i{display:block;width:8px;height:8px;border-radius:50%;margin:4px auto 0;background:var(--warn)}.chip i.r{background:var(--ok)}
+.seg{display:flex;gap:6px}.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font-weight:700;cursor:pointer;min-height:40px;font-size:13px}
+.seg .P.on{background:var(--ok);color:#fff;border-color:var(--ok)}.seg .A.on{background:var(--bad);color:#fff;border-color:var(--bad)}.seg .J.on{background:var(--warn);color:#2a1d00;border-color:var(--warn)}
+.empty{text-align:center;color:var(--mut);padding:28px 10px}.empty svg{opacity:.6}
+.bar{height:10px;border-radius:9px;background:var(--bg);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:14px;z-index:50;box-shadow:var(--sh)}
+.toast.err{background:var(--bad)}
+.modal{position:fixed;inset:0;background:rgba(5,20,45,.55);display:grid;place-items:end center;z-index:40}.modal>div{background:var(--card);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px}
+@media(min-width:800px){.modal{place-items:center}.modal>div{border-radius:22px}}
+#sp{position:fixed;inset:0;z-index:100;background:#082B59;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;transition:opacity .5s}#sp.off{opacity:0;pointer-events:none}
+#sp svg{animation:fl 2.4s ease-in-out infinite}#sp h1{font-size:44px;line-height:1;margin:10px 0 0;font-weight:800}#sp h1 span{display:block;font-size:34px}#sp p{margin:6px 0 0;font-style:italic;color:#cfe0f7}
+#sp .ld{width:170px;height:5px;border-radius:9px;background:#ffffff26;overflow:hidden;margin-top:26px}#sp .ld i{display:block;height:100%;width:40%;background:#D7A83E;border-radius:9px;animation:ld 1.2s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}@keyframes ld{0%{margin-left:-40%}100%{margin-left:100%}}
+.tbtn{display:none}
+@media(max-width:799px){#app{flex-direction:column}nav{position:fixed;bottom:0;left:0;right:0;top:auto;width:100%;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:30;justify-content:space-around;gap:0}
+nav .brand{display:none}nav button{flex-direction:column;gap:2px;font-size:11px;padding:8px 6px;text-align:center;align-items:center}main{padding:16px 14px 110px}.tbtn{display:inline-flex}}
+</style></head><body>
+<div id="app"><nav id="nav"></nav><main id="main"><div class="empty">Carregando…</div></main></div>
+<div id="layer"></div>
+<div id="sp"><svg width="120" height="120" viewBox="0 0 32 32"><path d="M2 6c5-2 10-1 14 2v18c-4-3-9-4-14-2z" fill="#fff"/><path d="M30 6c-5-2-10-1-14 2v18c4-3 9-4 14-2z" fill="#cfe0f7"/><path d="M16 8v18" stroke="#082B59" stroke-width=".6"/><path d="M2 28c5-2 10-1 14 2 4-3 9-4 14-2" stroke="#D7A83E" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><h1>EBD<span>Santa Rita</span></h1><p>Aprendendo a Palavra, crescendo na fé!</p><div class="ld"><i></i></div></div>
+<script src="shim.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const t0=Date.now();let spDone=0;function hideSplash(){if(spDone)return;spDone=1;const e=$('#sp');if(!e)return;setTimeout(()=>{e.classList.add('off');setTimeout(()=>e.remove(),600)},Math.max(0,1600-(Date.now()-t0)))}
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const IC={Início:'⌂',Alunos:'☺',Frequência:'✓',Relatórios:'▥',Acompanhamento:'♥',Ajustes:'⚙'};
+const ISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fmt=iso=>{const[a,b,c]=iso.split('-');return c+'/'+b+'/'+a};
+const sundays=(y,m)=>{const r=[];const d=new Date(y,m,1);while(d.getMonth()===m){if(d.getDay()===0)r.push(ISO(d));d.setDate(d.getDate()+1)}return r};
+const now=new Date();
+const S={students:[],att:[],settings:{justCounts:false,classes:['Adultos','Jovens','Adolescentes','Infantil']},view:'Início',sel:null,y:now.getFullYear(),m:now.getMonth(),date:null,turma:'',q:'',draft:{},rep:{y:now.getFullYear(),turma:''},loaded:0,canEdit:false,uid:null};
+let db=null;
+function toast(t,err){const e=document.createElement('div');e.className='toast'+(err?' err':'');e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2800);if(!err)setTimeout(sync,400)}
+const active=()=>S.students.filter(s=>!s.arquivado);
+const regDates=()=>[...new Set(S.att.map(a=>a.date))].sort();
+function stats(s){const r=S.att.filter(a=>a.sid===s.id),P=r.filter(a=>a.status==='P').length,A=r.filter(a=>a.status==='A').length,J=r.filter(a=>a.status==='J').length;
+ const den=P+A+(S.settings.justCounts?J:0),pct=den?Math.round(P/den*100):null;
+ const rec={};r.forEach(a=>rec[a.date]=a.status);let cons=0,last=null;
+ for(const d of regDates().reverse()){const st=rec[d];if(!st)continue;if(st==='P'){last=last||d;break}if(st==='A')cons++;else if(S.settings.justCounts)cons++}
+ const lp=r.filter(a=>a.status==='P').map(a=>a.date).sort().pop()||null;
+ return{P,A,J,pct,cons,lp,total:r.length,lvl:cons>=3?'bad':cons===2?'warn':'ok'}}
+const lvlTxt={ok:'Regular',warn:'Atenção',bad:'Acompanhar'};
+const ini=n=>n.trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
+function donut(p,sz=120){const r=sz/2-12,c=2*Math.PI*r;return`<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="#E34B4B" stroke-opacity=".25" stroke-width="14"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="#22A56A" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 ${sz/2} ${sz/2})"/><text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" font-weight="800" font-size="${sz/5}" fill="currentColor">${p}%</text></svg>`}
+function bars(data,h=140){if(!data.length)return'';const w=Math.max(300,data.length*52);let o=`<div style="overflow-x:auto"><svg width="${w}" height="${h+30}" viewBox="0 0 ${w} ${h+30}">`;data.forEach((d,i)=>{const bh=d.v==null?0:d.v/100*h,x=i*52+10;o+=`<rect x="${x}" y="${h-bh}" width="32" height="${bh}" rx="8" fill="#0755A6"/><text x="${x+16}" y="${h-bh-5}" text-anchor="middle" font-size="11" fill="currentColor">${d.v==null?'–':d.v+'%'}</text><text x="${x+16}" y="${h+18}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${esc(d.l)}</text>`});return o+'</svg></div>'}
+function line(data,h=140){if(data.length<2)return'';const w=Math.max(300,data.length*52),pts=data.map((d,i)=>d.v==null?null:[i*52+26,h-d.v/100*h+10]);let o=`<div style="overflow-x:auto"><svg width="${w}" height="${h+36}">`;const p=pts.filter(Boolean);o+=`<polyline fill="none" stroke="#176DB8" stroke-width="3" points="${p.map(x=>x.join(',')).join(' ')}"/>`;data.forEach((d,i)=>{if(pts[i])o+=`<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="5" fill="#D7A83E"/><text x="${pts[i][0]}" y="${pts[i][1]-10}" text-anchor="middle" font-size="11" fill="currentColor">${d.v}%</text>`;o+=`<text x="${i*52+26}" y="${h+30}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${esc(d.l)}</text>`});return o+'</svg></div>'}
+const book=`<svg width="30" height="30" viewBox="0 0 32 32"><path d="M2 6c5-2 10-1 14 2v18c-4-3-9-4-14-2z" fill="#fff"/><path d="M30 6c-5-2-10-1-14 2v18c4-3 9-4 14-2z" fill="#cfe0f7"/><path d="M2 28c5-2 10-1 14 2 4-3 9-4 14-2" stroke="#D7A83E" stroke-width="2.4" fill="none"/></svg>`;
+const emptyBox=(t,s)=>`<div class="empty"><svg width="54" height="54" viewBox="0 0 32 32"><path d="M2 6c5-2 10-1 14 2v18c-4-3-9-4-14-2zM30 6c-5-2-10-1-14 2v18c4-3 9-4 14-2z" fill="none" stroke="#176DB8" stroke-width="1.6"/></svg><div><b>${t}</b></div><small>${s||''}</small></div>`;
+const pctBy=(recs)=>{const P=recs.filter(a=>a.status==='P').length,A=recs.filter(a=>a.status==='A').length+(S.settings.justCounts?recs.filter(a=>a.status==='J').length:0);return P+A?Math.round(P/(P+A)*100):null};
+const classOf=sid=>(S.students.find(s=>s.id===sid)||{}).turma;
+const turmas=()=>[...new Set([...S.settings.classes,...S.students.map(s=>s.turma).filter(Boolean)])];
+
+function nav(){if(S.loaded>=3)hideSplash();$('#nav').innerHTML=`<div class="brand">${book}<div>EBD<br>Santa Rita<small>Aprendendo a Palavra</small></div></div>`+Object.keys(IC).map(k=>`<button class="${S.view===k?'on':''}" data-go="${k}"><span>${IC[k]}</span>${k==='Acompanhamento'?(innerWidth<800?'Ausentes':k):k}</button>`).join('')}
+function render(){nav();const v={Início:home,Alunos:alunos,Frequência:freq,Relatórios:rel,Acompanhamento:acomp,Ajustes:ajustes}[S.view];$('#main').innerHTML=S.loaded<3?'<div class="empty">Carregando dados…</div>':v();window.scrollTo(0,0)}
+function softRender(){const y=scrollY;nav();const v={Início:home,Alunos:alunos,Frequência:freq,Relatórios:rel,Acompanhamento:acomp,Ajustes:ajustes}[S.view];if(S.loaded>=3)$('#main').innerHTML=v();scrollTo(0,y)}
+
+function home(){const st=active(),dates=regDates(),ld=dates[dates.length-1],last=S.att.filter(a=>a.date===ld);
+ const P=last.filter(a=>a.status==='P').length,A=last.filter(a=>a.status==='A').length,g=pctBy(S.att),al=st.map(s=>({s,x:stats(s)})).filter(o=>o.x.cons>=2).sort((a,b)=>b.x.cons-a.x.cons),nbad=al.filter(o=>o.x.cons>=3).length;
+ const months=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1),pre=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');months.push({l:MES[d.getMonth()].slice(0,3),v:pctBy(S.att.filter(a=>a.date.startsWith(pre)))})}
+ return`<div class="row sp"><div><h1>Início</h1><p class="sub">Resumo da Escola Bíblica Dominical</p></div><button class="btn gold" data-go="Frequência">Registrar presença</button></div>
+ <div class="grid g5"><div class="card hero kpi"><span>Frequência geral</span><b>${g==null?'–':g+'%'}</b></div><div class="card kpi"><span>Alunos ativos</span><b>${st.length}</b></div><div class="card kpi"><span>Presenças ${ld?fmt(ld):'(último domingo)'}</span><b style="color:var(--ok)">${ld?P:'–'}</b></div><div class="card kpi"><span>Ausências</span><b style="color:var(--bad)">${ld?A:'–'}</b></div><div class="card kpi"><span>Precisam de acompanhamento</span><b style="color:var(--bad)">${nbad}</b></div></div>
+ <div class="grid g2" style="margin-top:14px"><div class="card"><h2>Frequência mensal</h2>${dates.length?bars(months):emptyBox('Sem registros ainda','Registre a primeira frequência para ver o gráfico.')}</div>
+ <div class="card"><h2>Presenças e ausências</h2>${ld?`<div class="row" style="gap:20px">${donut(P+A?Math.round(P/(P+A)*100):0)}<div><div class="tag ok">Presentes: ${P}</div><br><br><div class="tag bad">Ausentes: ${A}</div><br><br><small>Domingo ${fmt(ld)}</small></div></div>`:emptyBox('Nada registrado')}</div>
+ <div class="card"><h2>Alunos com alerta</h2>${al.length?al.slice(0,6).map(o=>`<div class="item" data-open="${o.s.id}"><div class="av">${esc(ini(o.s.nome))}</div><div class="grow"><b>${esc(o.s.nome)}</b><small>${o.x.cons} faltas seguidas</small></div><span class="tag ${o.x.lvl}">${lvlTxt[o.x.lvl]}</span></div>`).join(''):emptyBox('Nenhum alerta','Todos com frequência regular.')}</div>
+ <div class="card"><h2>🎂 Aniversariantes de ${MES[now.getMonth()]}</h2>${(()=>{const b=st.filter(s=>s.nasc&&+s.nasc.slice(5,7)===now.getMonth()+1).sort((a,b)=>a.nasc.slice(8)-b.nasc.slice(8));return b.length?b.map(s=>`<div class="item" data-open="${s.id}"><div class="av">${esc(ini(s.nome))}</div><div class="grow"><b>${esc(s.nome)}</b><small>Dia ${s.nasc.slice(8)} · ${now.getFullYear()-+s.nasc.slice(0,4)} anos</small></div></div>`).join(''):emptyBox('Nenhum aniversariante','Preencha a data de nascimento dos alunos.')})()}</div>
+ <div class="card"><h2>Últimas frequências</h2>${dates.length?dates.slice(-5).reverse().map(d=>{const r=S.att.filter(a=>a.date===d);return`<div class="item" data-date="${d}"><div class="grow"><b>${fmt(d)}</b><small>${r.length} registros</small></div><span class="tag">${pctBy(r)??'–'}%</span></div>`}).join(''):emptyBox('Sem registros')}</div></div>`}
+
+function alunos(){const l=active().filter(s=>(!S.turma||s.turma===S.turma)&&s.nome.toLowerCase().includes(S.q.toLowerCase())).sort((a,b)=>a.nome.localeCompare(b.nome));
+ return`<div class="row sp"><div><h1>Alunos</h1><p class="sub">${active().length} cadastrados</p></div><button class="btn" data-form="new">+ Cadastrar aluno</button></div>
+ <div class="row" style="margin-bottom:12px"><div style="flex:2;min-width:200px"><input id="q" placeholder="Buscar por nome" value="${esc(S.q)}"></div><div style="flex:1;min-width:140px"><select id="ft"><option value="">Todas as turmas</option>${turmas().map(t=>`<option ${S.turma===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div></div>
+ <div class="card">${l.length?l.map(s=>`<div class="item" data-open="${s.id}"><div class="av">${esc(ini(s.nome))}</div><div class="grow"><b>${esc(s.nome)}</b><small>${esc(s.tel||'Sem telefone')}</small></div><span class="tag">${esc(s.turma||'—')}</span></div>`).join(''):emptyBox('Nenhum aluno encontrado','Cadastre o primeiro aluno para começar.')}</div>`}
+
+function formAluno(id){const s=S.students.find(x=>x.id===id)||{};return`<div class="modal"><div><h2>${id?'Editar':'Novo'} aluno</h2><form id="fa" data-id="${esc(id||'')}" onsubmit="return false">
+ <label>Nome completo *</label><input name="nome" required maxlength="120" value="${esc(s.nome)}"><label>Telefone (WhatsApp)</label><input name="tel" inputmode="tel" maxlength="20" value="${esc(s.tel)}" placeholder="(81) 99999-9999">
+ <label>Data de nascimento</label><input name="nasc" type="date" value="${esc(s.nasc)}"><label>Turma / classe *</label><input name="turma" list="tl" required maxlength="40" value="${esc(s.turma)}"><datalist id="tl">${turmas().map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
+ <label>Responsável (se menor)</label><input name="resp" maxlength="120" value="${esc(s.resp)}"><label>Observações</label><textarea name="obs" maxlength="500">${esc(s.obs)}</textarea>
+ <div class="row" style="margin-top:16px"><button class="btn" data-save-aluno>Salvar</button><button class="btn ghost" data-close>Cancelar</button></div></form></div></div>`}
+
+function perfil(id){const s=S.students.find(x=>x.id===id);if(!s)return'';const x=stats(s),h=S.att.filter(a=>a.sid===id).sort((a,b)=>b.date.localeCompare(a.date));
+ const nm={P:'Presente',A:'Ausente',J:'Justificada'},cl={P:'ok',A:'bad',J:'warn'};
+ return`<div class="modal"><div><div class="row sp"><div class="row"><div class="av">${esc(ini(s.nome))}</div><div><h2 style="margin:0">${esc(s.nome)}</h2><small>${esc(s.turma||'')}${s.arquivado?' · Arquivado':''}</small></div></div><span class="tag ${x.lvl}">${lvlTxt[x.lvl]}</span></div>
+ <div class="grid g5" style="margin:14px 0"><div class="card kpi"><span>Frequência</span><b>${x.pct==null?'–':x.pct+'%'}</b></div><div class="card kpi"><span>Presenças</span><b>${x.P}</b></div><div class="card kpi"><span>Ausências</span><b>${x.A}</b></div><div class="card kpi"><span>Faltas seguidas</span><b>${x.cons}</b></div></div>
+ <small>Telefone: ${esc(s.tel||'—')} · Nasc.: ${s.nasc?fmt(s.nasc):'—'} · Responsável: ${esc(s.resp||'—')}<br>Cadastro: ${s.criado?fmt(s.criado):'—'}${s.obs?'<br>Obs.: '+esc(s.obs):''}</small>
+ <h2 style="margin-top:16px">Histórico dos domingos</h2>${h.length?h.map(a=>`<div class="item" style="cursor:default"><div class="grow">${fmt(a.date)}</div><span class="tag ${cl[a.status]}">${nm[a.status]}</span></div>`).join(''):emptyBox('Sem histórico')}
+ <div class="row" style="margin-top:16px"><button class="btn" data-form="${esc(id)}">Editar</button>${s.arquivado?`<button class="btn ghost" data-arq="${esc(id)}|0">Reativar</button>`:`<button class="btn bad" data-arq="${esc(id)}|1">Arquivar</button>`}<button class="btn ghost" data-close>Fechar</button></div></div></div>`}
+
+function freq(){const sd=sundays(S.y,S.m),reg=new Set(regDates());if(!S.date||!sd.includes(S.date))S.date=sd.find(d=>!reg.has(d))||sd[0];
+ const yrs=[];for(let y=2026;y<=now.getFullYear()+10;y++)yrs.push(y);
+ let body='';if(S.date){const list=active().filter(s=>!S.turma||s.turma===S.turma).sort((a,b)=>a.nome.localeCompare(b.nome)),saved={};S.att.filter(a=>a.date===S.date).forEach(a=>saved[a.sid]=a.status);
+  const locked=reg.has(S.date)&&!S.canEdit;
+  body=`<div class="card" style="margin-top:12px"><div class="row sp"><h2 style="margin:0">Domingo ${fmt(S.date)}</h2><span class="tag ${reg.has(S.date)?'ok':'warn'}">${reg.has(S.date)?'Registrado':'Pendente'}</span></div>
+  <div class="row" style="margin:12px 0"><select id="ft" style="flex:1"><option value="">Todas as turmas</option>${turmas().map(t=>`<option ${S.turma===t?'selected':''}>${esc(t)}</option>`).join('')}</select>${locked?'':'<button class="btn ghost sm" data-allp>Todos presentes</button>'}</div>
+  ${locked?'<small>Registro já salvo. Somente a coordenação pode editar.</small>':''}
+  ${(()=>{const c={P:0,A:0,J:0};list.forEach(s=>{const k=S.draft[s.id]||saved[s.id];if(k)c[k]++});return`<div class="row" style="margin:6px 0 10px"><span class="tag ok">Presentes ${c.P}</span><span class="tag bad">Ausentes ${c.A}</span><span class="tag warn">Justificadas ${c.J}</span><span class="tag">Pendentes ${list.length-c.P-c.A-c.J}</span></div>`})()}${list.length?list.map(s=>{const cur=S.draft[s.id]||saved[s.id]||'';return`<div class="item" style="cursor:default;flex-wrap:wrap"><div class="av">${esc(ini(s.nome))}</div><div class="grow"><b>${esc(s.nome)}</b><small>${esc(s.turma||'')}</small></div><div class="seg">${[['P','Presente'],['A','Ausente'],['J','Justif.']].map(([k,t])=>`<button class="${k} ${cur===k?'on':''}" ${locked?'disabled':''} data-mk="${esc(s.id)}|${k}">${t}</button>`).join('')}</div></div>`}).join('')+(locked?'':'<button class="btn" style="width:100%;margin-top:14px" data-savefreq>Salvar frequência</button>'):emptyBox('Nenhum aluno nesta turma','Cadastre alunos na aba Alunos.')}</div>`}
+ return`<h1>Frequência</h1><p class="sub">A EBD acontece aos domingos.</p><div class="row"><select id="fm" style="flex:2">${MES.map((m,i)=>`<option value="${i}" ${i===S.m?'selected':''}>${m}</option>`).join('')}</select><select id="fy" style="flex:1">${yrs.map(y=>`<option ${y===S.y?'selected':''}>${y}</option>`).join('')}</select></div>
+ <div class="chips" style="margin-top:12px">${sd.map(d=>`<div class="chip ${d===S.date?'on':''}" data-date="${d}"><b>${d.slice(8)}</b><br><small style="color:inherit">Dom</small><i class="${reg.has(d)?'r':''}"></i></div>`).join('')}</div>${body}`}
+
+function rel(){const y=S.rep.y,t=S.rep.turma,inT=a=>!t||classOf(a.sid)===t,ya=S.att.filter(a=>a.date.startsWith(y)&&inT(a));
+ const P=ya.filter(a=>a.status==='P').length,A=ya.filter(a=>a.status==='A').length,J=ya.filter(a=>a.status==='J').length,g=pctBy(ya);
+ const mo=MES.map((m,i)=>({l:m.slice(0,3),v:pctBy(ya.filter(a=>a.date.startsWith(y+'-'+String(i+1).padStart(2,'0'))))}));
+ const rk=active().filter(s=>!t||s.turma===t).map(s=>({s,x:(()=>{const r=ya.filter(a=>a.sid===s.id);return{pct:pctBy(r),n:r.length}})()})).filter(o=>o.x.pct!=null).sort((a,b)=>b.x.pct-a.x.pct);
+ const tm=turmas().map(tt=>({l:tt.slice(0,6),v:pctBy(S.att.filter(a=>a.date.startsWith(y)&&classOf(a.sid)===tt))}));
+ const rrow=o=>`<div class="item" data-open="${o.s.id}"><div class="av">${esc(ini(o.s.nome))}</div><div class="grow"><b>${esc(o.s.nome)}</b><div class="bar"><i style="width:${o.x.pct}%"></i></div></div><b>${o.x.pct}%</b></div>`;
+ return`<h1>Relatórios</h1><p class="sub">Dados reais do banco de dados.</p><div class="row" style="margin-bottom:12px"><select id="ry" style="flex:1">${Array.from({length:Math.max(1,now.getFullYear()+10-2026+1)},(_,i)=>2026+i).map(i=>{const v=String(i);return`<option ${v===y?'selected':''}>${v}</option>`}).join('')}</select><select id="rt" style="flex:2"><option value="">Todas as turmas</option>${turmas().map(x=>`<option ${t===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+ ${ya.length?`<div class="grid g2"><div class="card"><h2>Presença x ausência — ${y}</h2><div class="row" style="gap:20px">${donut(g??0)}<div><span class="tag ok">Presenças: ${P}</span><br><br><span class="tag bad">Ausências: ${A}</span><br><br><span class="tag warn">Justificadas: ${J}</span></div></div></div>
+ <div class="card"><h2>Evolução mensal</h2>${line(mo)}</div><div class="card"><h2>Maior frequência</h2>${rk.slice(0,5).map(rrow).join('')}</div><div class="card"><h2>Menor frequência</h2>${rk.slice(-5).reverse().map(rrow).join('')}</div><div class="card"><h2>Comparação entre turmas</h2>${bars(tm)}</div></div>`:`<div class="card">${emptyBox('Sem dados para este filtro','Registre frequências para gerar relatórios.')}</div>`}`}
+
+const MSG='Olá! Tudo bem? Sentimos sua falta nas aulas da Escola Bíblica Dominical. Gostaríamos de saber se está tudo bem com você. Estamos com saudades e esperamos vê-lo novamente em breve!';
+const msgWa=s=>'A paz do Senhor, '+s.nome.trim()+'! 😊\nSentimos sua falta na nossa Escola Bíblica Dominical (EBD). Notamos sua ausência na classe dos '+(s.turma||'')+' e queremos saber se está tudo bem com você!\n\nSua presença é muito importante para nós. A EBD é um lugar de aprendizado, comunhão e crescimento na Palavra de Deus.\n\nEsperamos encontrar você na próxima aula. Não deixe de participar! Será uma alegria ter você conosco novamente.\n\nDeus abençoe você e sua família! ❤️';
+function acomp(){const l=active().map(s=>({s,x:stats(s)})).sort((a,b)=>b.x.cons-a.x.cons||a.s.nome.localeCompare(b.s.nome));
+ return`<h1>Acompanhamento</h1><p class="sub">1 falta: normal · 2 faltas: atenção · 3 ou mais: acompanhar</p>
+ <div class="card" style="margin-bottom:14px"><label style="display:flex;gap:10px;align-items:center;margin:0"><input type="checkbox" id="jc" style="width:22px;min-height:0" ${S.settings.justCounts?'checked':''}>Contar falta justificada como falta consecutiva</label></div>
+ <div class="card">${l.length?l.map(({s,x})=>{const d=(s.tel||'').replace(/\D/g,'');const num=d.length<=11&&d?'55'+d:d;return`<div class="item" style="cursor:default;flex-wrap:wrap"><div class="av">${esc(ini(s.nome))}</div><div class="grow" data-open="${s.id}" style="cursor:pointer"><b>${esc(s.nome)}</b><small>${esc(s.tel||'Sem telefone')} · Última presença: ${x.lp?fmt(x.lp):'—'}</small><small>${x.cons} falta(s) consecutiva(s)</small></div><span class="tag ${x.lvl}">${lvlTxt[x.lvl]}</span>${num?`<a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/${num}?text=${encodeURIComponent(msgWa(s))}" style="text-decoration:none">Enviar no WhatsApp</a>`:''}</div>`}).join(''):emptyBox('Nenhum aluno cadastrado')}</div>`}
+
+function ajustes(){const lg=(S.logs||[]).sort((a,b)=>b.em.localeCompare(a.em)).slice(0,25),nm={novo_aluno:'Aluno cadastrado',editar_aluno:'Aluno editado',arquivar_aluno:'Aluno arquivado/reativado',frequencia:'Frequência salva',turmas:'Turmas alteradas'};
+ return`<h1>Ajustes</h1><p class="sub">Turmas, exportação e histórico de alterações</p><div class="grid g2">
+ <div class="card"><h2>Turmas</h2>${S.settings.classes.map((c,i)=>`<div class="item" style="cursor:default"><div class="grow"><b>${esc(c)}</b><small>${S.students.filter(s=>!s.arquivado&&s.turma===c).length} alunos</small></div><button class="btn ghost sm" data-rmc="${i}">Remover</button></div>`).join('')||emptyBox('Nenhuma turma')}<div class="row" style="margin-top:12px"><input id="nc" placeholder="Nova turma" maxlength="40" style="flex:1"><button class="btn" data-addc>Adicionar</button></div><small>Remover uma turma da lista não apaga alunos nem histórico.</small></div>
+ <div class="card"><h2>Exportar dados</h2><p class="sub">Planilhas CSV para abrir no Excel ou Google Planilhas.</p><div class="row"><button class="btn" data-exp="alunos">Lista de alunos</button><button class="btn gold" data-exp="freq">Frequência completa</button></div></div>
+ <div class="card" style="grid-column:1/-1"><h2>Histórico de alterações</h2>${lg.length?lg.map(l=>`<div class="item" style="cursor:default"><div class="grow"><b>${esc(nm[l.acao]||l.acao)}</b><small>${esc(l.det||'')}</small></div><small>${new Date(l.em).toLocaleString('pt-BR')}</small></div>`).join(''):emptyBox('Sem alterações registradas')}</div></div>`}
+const csv=r=>'\uFEFF'+r.map(x=>x.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
+function ask(msg){return new Promise(r=>{const d=document.createElement('div');d.className='modal';d.style.zIndex=60;d.innerHTML=`<div><h2>Confirmar</h2><p style="white-space:pre-line">${esc(msg)}</p><div class="row"><button class="btn" data-y>Confirmar</button><button class="btn ghost" data-n>Cancelar</button></div></div>`;d.onclick=e=>{const y=e.target.closest('[data-y]'),n=e.target.closest('[data-n]');if(y||n){d.remove();r(!!y)}};document.body.appendChild(d)})}
+async function sync(){if(!db)return;try{const[a,s,c]=await Promise.all(['attendance','students','settings'].map(n=>db.collection(n).get()));S.att=a.docs.map(d=>d.data());S.students=s.docs.map(d=>({id:d.id,...d.data()}));const m=c.docs.find(x=>x.id==='main');if(m)S.settings={...S.settings,...m.data()};if(S.loaded>=3&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))softRender()}catch(e){}}
+// ---- ações
+async function log(acao,det){try{await db.collection('audit_logs').doc(Date.now()+'_'+Math.random().toString(36).slice(2,6)).set({acao,det,uid:S.uid,em:new Date().toISOString()})}catch(e){}}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-go],[data-open],[data-form],[data-close],[data-date],[data-mk],[data-allp],[data-savefreq],[data-save-aluno],[data-arq],[data-addc],[data-rmc],[data-exp]');if(!t)return;const D=t.dataset,L=$('#layer');
+ if(D.go){S.view=D.go;S.draft={};render()}
+ else if(D.open!==undefined){L.innerHTML=perfil(D.open)}
+ else if(D.form!==undefined){L.innerHTML=formAluno(D.form==='new'?null:D.form)}
+ else if(D.close!==undefined){L.innerHTML=''}
+ else if(D.date){if(S.view!=='Frequência'){S.view='Frequência';S.y=+D.date.slice(0,4);S.m=+D.date.slice(5,7)-1}S.date=D.date;S.draft={};render()}
+ else if(D.mk){const[i,k]=D.mk.split('|');S.draft[i]=k;softRender()}
+ else if(D.allp!==undefined){active().filter(s=>!S.turma||s.turma===S.turma).forEach(s=>S.draft[s.id]='P');softRender()}
+ else if(D.saveAluno!==undefined){const f=$('#fa'),v=Object.fromEntries(new FormData(f));if(!v.nome.trim()||!v.turma.trim())return toast('Preencha nome e turma.',1);
+  const id=f.dataset.id||'s'+Date.now().toString(36);const old=S.students.find(s=>s.id===id)||{};
+  const rec={...old,nome:v.nome.trim(),tel:v.tel.trim(),nasc:v.nasc,turma:v.turma.trim(),resp:v.resp.trim(),obs:v.obs.trim(),criado:old.criado||ISO(new Date()),arquivado:!!old.arquivado};delete rec.id;
+  try{await db.collection('students').doc(id).set(rec);S.students=[...S.students.filter(s=>s.id!==id),{id,...rec}];log(f.dataset.id?'editar_aluno':'novo_aluno',id);L.innerHTML='';toast('Aluno salvo com sucesso.');softRender()}catch(er){toast('Não foi possível salvar. Verifique sua permissão.',1)}}
+ else if(D.addc!==undefined){const n=$('#nc').value.trim();if(!n)return;if(S.settings.classes.includes(n))return toast('Essa turma já existe.',1);try{await db.collection('settings').doc('main').set({...S.settings,classes:[...S.settings.classes,n]});log('turmas','+ '+n);toast('Turma adicionada.')}catch(er){toast('Sem permissão.',1)}}
+ else if(D.rmc!==undefined){const n=S.settings.classes[+D.rmc];if(!await ask('Remover a turma "'+n+'" da lista?'))return;try{await db.collection('settings').doc('main').set({...S.settings,classes:S.settings.classes.filter((_,i)=>i!==+D.rmc)});log('turmas','- '+n);toast('Turma removida.')}catch(er){toast('Sem permissão.',1)}}
+ else if(D.exp){const dl=window.ebdDL;if(!dl)return toast('Download indisponível aqui.',1);const sn=Object.fromEntries(S.students.map(s=>[s.id,s]));const st={P:'Presente',A:'Ausente',J:'Justificada'};
+  const data=D.exp==='alunos'?csv([['Nome','Telefone','Nascimento','Turma','Responsável','Observações','Cadastro','Situação','Frequência %','Faltas seguidas'],...S.students.map(s=>{const x=stats(s);return[s.nome,s.tel,s.nasc,s.turma,s.resp,s.obs,s.criado,s.arquivado?'Arquivado':'Ativo',x.pct??'',x.cons]})]):csv([['Data','Aluno','Turma','Situação'],...S.att.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(a=>[fmt(a.date),(sn[a.sid]||{}).nome,(sn[a.sid]||{}).turma,st[a.status]])]);
+  try{await dl.save({filename:'ebd-santa-rita-'+D.exp+'.csv',data});toast('Arquivo gerado.')}catch(er){if(er&&er.code!=='declined')toast('Não foi possível baixar.',1)}}
+ else if(D.arq){const[id,v]=D.arq.split('|');if(v==='1'&&!await ask('Arquivar este aluno? O histórico será mantido.'))return;try{await db.collection('students').doc(id).update({arquivado:v==='1'});S.students=S.students.map(s=>s.id===id?{...s,arquivado:v==='1'}:s);log('arquivar_aluno',id+':'+v);L.innerHTML='';toast(v==='1'?'Aluno arquivado.':'Aluno reativado.');softRender()}catch(er){toast('Erro ao atualizar.',1)}}
+ else if(D.savefreq!==undefined){const ids=Object.keys(S.draft);if(!ids.length)return toast('Marque ao menos um aluno.',1);
+  const list=active().filter(s=>!S.turma||s.turma===S.turma),miss=list.filter(s=>!S.draft[s.id]&&!S.att.some(a=>a.sid===s.id&&a.date===S.date)).length;
+  if(!await ask(`Salvar frequência de ${fmt(S.date)}?${miss?`\n${miss} aluno(s) sem marcação ficarão sem registro.`:''}`))return;
+  try{await Promise.all(ids.map(i=>db.collection('attendance').doc(S.date+'_'+i).set({sid:i,date:S.date,status:S.draft[i],por:S.uid})));log('frequencia',S.date+' ('+ids.length+')');ids.forEach(i=>{S.att=S.att.filter(a=>!(a.sid===i&&a.date===S.date));S.att.push({sid:i,date:S.date,status:S.draft[i],por:S.uid})});S.draft={};toast('Frequência salva!');softRender()}catch(er){toast('Erro ao salvar. Tente novamente.',1)}}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;const p=e.target.selectionStart;softRender();const q=$('#q');q.focus();q.setSelectionRange(p,p)}});
+document.addEventListener('change',async e=>{const i=e.target.id,v=e.target.value;
+ if(i==='ft'){S.turma=v;S.draft={};softRender()}else if(i==='fm'){S.m=+v;S.date=null;S.draft={};softRender()}else if(i==='fy'){S.y=+v;S.date=null;S.draft={};softRender()}
+ else if(i==='ry'){S.rep.y=v;softRender()}else if(i==='rt'){S.rep.turma=v;softRender()}
+ else if(i==='jc'){try{await db.collection('settings').doc('main').set({...S.settings,justCounts:e.target.checked});toast('Regra atualizada.')}catch(er){toast('Sem permissão.',1)}}});
+
+// ---- inicialização
+(async()=>{try{const [c,u]=await shimInit();db=c;
+ if(!db){hideSplash();$('#main').innerHTML=emptyBox('Acesso restrito','Faça login para usar o sistema.');return}
+ if(u){S.canEdit=await u.canEdit();try{S.uid=await u.id()}catch(e){}}
+ const to=setTimeout(()=>{if(S.loaded<3){S.loaded=3;render()}},10000);
+ const up=()=>{S.loaded++;clearTimeout(to);render()};let n={s:0,a:0,c:0};
+ const ok=k=>{if(!n[k]){n[k]=1;S.loaded=Object.values(n).reduce((x,y)=>x+y,0)}if(S.loaded>=3)clearTimeout(to);if(!$('#layer').innerHTML)softRender();else{nav();if(S.view==='Frequência'||1){const y=scrollY;$('#main').innerHTML=({Início:home,Alunos:alunos,Frequência:freq,Relatórios:rel,Acompanhamento:acomp,Ajustes:ajustes})[S.view]();scrollTo(0,y)}}};
+ const err=()=>toast('Falha ao carregar dados.',1);
+ db.collection('students').onSnapshot(s=>{S.students=s.docs.map(d=>({id:d.id,...d.data()}));ok('s')},err);
+ db.collection('attendance').onSnapshot(s=>{S.att=s.docs.map(d=>d.data());ok('a')},err);
+ db.collection('audit_logs').onSnapshot(s=>{S.logs=s.docs.map(d=>d.data());if(S.view==='Ajustes'&&!$('#layer').innerHTML&&document.activeElement.id!=='nc')softRender()},()=>{});
+ db.collection('settings').onSnapshot(s=>{const d=s.docs.find(x=>x.id==='main');if(d)S.settings={...S.settings,...d.data()};ok('c')},err);
+}catch(e){hideSplash();$('#main').innerHTML=emptyBox('Não foi possível iniciar','Verifique sua conexão e as variáveis de ambiente do projeto.')}})();
+nav();
+setInterval(sync,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+</script></body></html>
